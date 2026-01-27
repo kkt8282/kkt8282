@@ -204,7 +204,8 @@ I'm Gyutae Kim,
 <br></br>
 
 <p align='right'>
-  <a href="https://hits.seeyoufarm.com"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgithub.com%2Fkkt8282%2Fhit-counter&count_bg=%2350ACD7&title_bg=%238C8C8C&icon=awesomelists.svg&icon_color=%23000000&title=hits++&edge_flat=true"/></a>
+  <a href="https://hitscounter.dev"><img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2Fkkt8282&label=Hits&icon=github&color=%23198754&message=&style=flat&tz=UTC">
+</a>
 </p> 
 
 <p align='center'>
