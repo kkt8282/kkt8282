@@ -1,0 +1,44 @@
+name: Activity cards
+
+# Redraws assets/activity-*.svg from the contribution calendar.
+on:
+  schedule:
+    - cron: "17 21 * * *" # every day at 06:17 KST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/update_activity.py
+      - scripts/inter.json
+      - .github/workflows/activity.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity-cards
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Draw cards
+        env:
+          GH_LOGIN: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_activity.py
+
+      - name: Commit if the numbers changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/activity-*.svg
+          if git diff --cached --quiet; then
+            echo "Cards are already up to date."
+          else
+            git commit -m "Update activity cards"
+            git push
+          fi
