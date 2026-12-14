@@ -4,7 +4,7 @@
   <a href="mailto:kktkkt828@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-gmail-dark.svg"><img src="assets/link-gmail-light.svg" height="44" alt="Gmail"></picture></a>
   <a href="https://line.me/ti/p/6OFw--Twv8"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-line-dark.svg"><img src="assets/link-line-light.svg" height="44" alt="LINE"></picture></a>
   <a href="https://gyuray.tistory.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-tistory-dark.svg"><img src="assets/link-tistory-light.svg" height="44" alt="Tistory"></picture></a>
-  <a href="https://www.instagram.com/gyu._.t/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-instagram-dark.svg"><img src="assets/link-instagram-light.svg" height="44" alt="Instagram"></picture></a>
+  <a href="https://www.instagram.com/__9.yu/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-instagram-dark.svg"><img src="assets/link-instagram-light.svg" height="44" alt="Instagram"></picture></a>
   <a href="https://github.com/kkt8282"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-github-dark.svg"><img src="assets/link-github-light.svg" height="44" alt="GitHub"></picture></a>
 </p>
 
