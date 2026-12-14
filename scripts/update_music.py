@@ -114,7 +114,7 @@ def describe(video, title, channel, about):
     about = about or ""
     credits = clean(about.split("\n\n")[1]) if about.startswith("Provided to YouTube by") and "\n\n" in about else ""
     if credits.startswith(title + " · "):  # a song: the second paragraph reads "Title · Artist · Artist"
-        return video, title, ", ".join(credits[len(title) + 3:].split(" · "))
+        return video, title, credits[len(title) + 3:].split(" · ")[0]  # the caption has room for the lead artist only
     if channel.endswith(" - Topic"):
         return video, title, channel[:-8]
     return (video, *split_video_title(title, channel))
@@ -225,15 +225,15 @@ def render(tracks, theme, dark):
     tile = MusicTile(theme, HEIGHT, "Music picks", f"Tracks I recommend: {listing}.", "Music picks", note)
     mark = WIDTH - PAD - measure(note, "text", 13) - 13
     tile.add(f'<path d="M{mark:.2f} 33.8v9l7.5-4.5z" fill="{theme["accent"]}"/>')
-    # A caption may run into the gap beside its cover, then fades out before the next one.
-    tile.clips.append('<linearGradient id="fd"><stop offset="0" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/>'
+    # A long caption fades out just past its cover, well short of the next caption.
+    tile.clips.append('<linearGradient id="fd"><stop offset="0" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/>'
                       '<stop offset="1" stop-color="#000"/></linearGradient>'
                       '<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>')
     for i, (_, title, artist, cover) in enumerate(tracks):
         x, y = PAD + i * (SIZE + GAP), TOP
         tile.clips.append(f'<clipPath id="c{i}"><rect x="{x}" y="{y}" width="{SIZE}" height="{SIZE}" rx="12"/></clipPath>'
-                          f'<mask id="m{i}" maskUnits="userSpaceOnUse" x="{x}" y="{y + SIZE}" width="{SIZE + GAP - 2}" height="48">'
-                          f'<rect x="{x}" y="{y + SIZE}" width="{SIZE + GAP - 2}" height="48" fill="url(#fd)"/></mask>')
+                          f'<mask id="m{i}" maskUnits="userSpaceOnUse" x="{x}" y="{y + SIZE}" width="{SIZE + 5}" height="48">'
+                          f'<rect x="{x}" y="{y + SIZE}" width="{SIZE + 5}" height="48" fill="url(#fd)"/></mask>')
         art = (f'<image href="{cover}" x="{x}" y="{y}" width="{SIZE}" height="{SIZE}" preserveAspectRatio="xMidYMid slice" '
                f'clip-path="url(#c{i})"/>' if cover else
                f'<rect x="{x}" y="{y}" width="{SIZE}" height="{SIZE}" rx="12" fill="{theme["hair"]}"/>')
