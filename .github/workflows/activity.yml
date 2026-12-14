@@ -1,6 +1,7 @@
 name: Activity cards
 
-# Redraws assets/activity-*.svg from the contribution calendar.
+# Redraws assets/activity-*.svg from the contribution calendar and
+# assets/music-picks-*.svg from the YouTube Music playlist README.md links to.
 on:
   schedule:
     - cron: "17 21 * * *" # every day at 06:17 KST
@@ -8,7 +9,9 @@ on:
   push:
     branches: [main]
     paths:
+      - README.md # the music card follows the playlist linked there
       - scripts/update_activity.py
+      - scripts/update_music.py
       - scripts/inter.json
       - .github/workflows/activity.yml
 
@@ -25,20 +28,26 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Draw cards
+      - name: Draw activity cards
         env:
           GH_LOGIN: ${{ github.repository_owner }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update_activity.py
 
-      - name: Commit if the numbers changed
+      - name: Draw music card
+        continue-on-error: true # a YouTube hiccup keeps yesterday's card and must not hold back the others
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }} # optional: without it the keyless playlist feed is used
+        run: python3 scripts/update_music.py
+
+      - name: Commit if anything changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/activity-*.svg
+          git add assets
           if git diff --cached --quiet; then
             echo "Cards are already up to date."
           else
-            git commit -m "Update activity cards"
+            git commit -m "Update cards"
             git push
           fi

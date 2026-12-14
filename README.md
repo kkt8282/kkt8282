@@ -31,7 +31,7 @@ I'm **Gyutae Kim**, an AI engineer at Dongwoo Fine-Chem. I work on machine visio
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-overview-dark.svg"><img src="assets/activity-overview-light.svg" width="410" alt="Contributions in the last year: total, active days, streaks and best day"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-weekly-dark.svg"><img src="assets/activity-weekly-light.svg" width="410" alt="Contributions per week over the last year"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-weekday-dark.svg"><img src="assets/activity-weekday-light.svg" width="410" alt="Contributions by day of the week over the last year"></picture>
-  <a href="https://www.last.fm/user/rbxo8282"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=rbxo8282&count=3&width=410&radius=26&bg_color=161a21&text_color=f5f5f7&artist_color=98989d&meta_color=98989d&accent_color=6f8dff"><img src="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=rbxo8282&count=3&width=410&radius=26&bg_color=f5f5f7&text_color=1d1d1f&artist_color=6e6e73&meta_color=6e6e73&accent_color=002fa7" width="410" alt="Recently played tracks on Last.fm"></picture></a>
+  <a href="https://music.youtube.com/playlist?list=PLS64pAZN3lUQ"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/music-picks-dark.svg"><img src="assets/music-picks-light.svg" width="410" alt="Music picks: tracks I recommend, with their album covers. Opens my playlist on YouTube Music"></picture></a>
 </p>
 
 <p align="right">
